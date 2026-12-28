@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8fafc">
+  <meta name="description" content="Configure a residential solar and battery system, check hardware compatibility, and estimate energy offset and project costs.">
+  <title>Gridline Solar — System Configurator</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Gridline Solar home">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        <span><strong>Gridline Solar</strong><small data-i18n="brandSub">System Configurator</small></span>
+      </a>
+      <div class="header-actions">
+        <span class="tool-badge" data-i18n="toolBadge">Engineering Spec Tool</span>
+        <div class="language-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+          <span aria-hidden="true">|</span>
+          <button type="button" class="lang-btn" data-lang="ru" aria-pressed="false">RU</button>
+        </div>
+        <button class="button button-secondary" id="saveBuild" type="button" data-i18n="saveBuild">Save Build</button>
+        <button class="button button-primary" id="exportCsv" type="button" data-i18n="exportCsv">Export Spec CSV</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-intro">
+        <div>
+          <p class="eyebrow" data-i18n="eyebrow">RESIDENTIAL ENERGY DESIGN</p>
+          <h1 data-i18n="pageTitle">Solar + storage system planner</h1>
+          <p class="intro-copy" data-i18n="pageIntro">Configure your equipment, review electrical compatibility, and model the economics of your home energy system.</p>
+        </div>
+        <div class="revision"><span class="status-dot"></span><span data-i18n="localCalc">Local calculation · No account required</span></div>
+      </section>
+
+      <div class="workspace">
+        <div class="configuration-column">
+          <section class="panel">
+            <div class="section-heading">
+              <div class="step-number">01</div>
+              <div><p class="eyebrow" data-i18n="stepOne">STEP 1</p><h2 data-i18n="energyProfile">Home energy profile</h2></div>
+            </div>
+            <div class="field-block">
+              <div class="field-heading"><label for="monthlyBill" data-i18n="monthlyBill">Monthly electric bill</label><output id="billValue" for="monthlyBill">$250 <span data-i18n="perMonth">/ mo</span></output></div>
+              <input id="monthlyBill" class="range-input" type="range" min="100" max="800" step="25" value="250">
+              <div class="range-scale"><span>$100</span><span>$800</span></div>
+              <p class="field-help" data-i18n="billHelp">Used to estimate monthly household energy consumption at an assumed utility rate of $0.16/kWh.</p>
+            </div>
+            <div class="field-block">
+              <div class="field-heading"><span data-i18n="sunExposure">Roof sun exposure</span><span class="unit-note" data-i18n="peakSun">Peak sun hours / day</span></div>
+              <div class="choice-grid three">
+                <label class="choice-card"><input type="radio" name="sun" value="5.5" checked><span class="choice-title" data-i18n="fullSun">Full Sun</span><span class="choice-meta">5.5 h</span></label>
+                <label class="choice-card"><input type="radio" name="sun" value="4.2"><span class="choice-title" data-i18n="partialShade">Partial Shade</span><span class="choice-meta">4.2 h</span></label>
+                <label class="choice-card"><input type="radio" name="sun" value="3.2"><span class="choice-title" data-i18n="lowSun">Low Sun</span><span class="choice-meta">3.2 h</span></label>
+              </div>
+            </div>
+            <div class="field-block last-field">
+              <div class="field-heading"><span data-i18n="backupPriority">Backup priority</span></div>
+              <div class="choice-grid two">
+                <label class="choice-card"><input type="radio" name="backup" value="essential" checked><span class="choice-title" data-i18n="essential">Essential Loads Only</span><span class="choice-meta" data-i18n="essentialDesc">Critical circuits and essentials</span></label>
+                <label class="choice-card"><input type="radio" name="backup" value="whole"><span class="choice-title" data-i18n="wholeHome">Whole-Home Backup</span><span class="choice-meta" data-i18n="wholeDesc">Designed for broader household coverage</span></label>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel hardware-panel">
+            <div class="section-heading">
+              <div class="step-number">02</div>
+              <div><p class="eyebrow" data-i18n="stepTwo">STEP 2</p><h2 data-i18n="hardware">Hardware selection</h2></div>
+            </div>
+            <div class="hardware-group">
+              <div class="hardware-title"><div><h3 data-i18n="solarArray">Solar panel array</h3><p data-i18n="solarArrayDesc">Select a module configuration for your roof.</p></div><span class="required-tag" data-i18n="required">REQUIRED</span></div>
+              <div class="product-list" id="panelOptions">
+                <label class="product-option"><input type="radio" name="panel" value="0" checked><span class="radio-mark"></span><span class="product-copy"><strong>6.4 kW <span data-i18n="standardArray">Standard Array</span></strong><small>16 × 400W · <span data-i18n="mono">Monocrystalline</span></small></span><strong class="price">$7,200</strong></label>
+                <label class="product-option"><input type="radio" name="panel" value="1"><span class="radio-mark"></span><span class="product-copy"><strong>10.4 kW <span data-i18n="performanceArray">Performance Array</span></strong><small>24 × 435W · N-Type</small></span><strong class="price">$11,400</strong></label>
+                <label class="product-option"><input type="radio" name="panel" value="2"><span class="radio-mark"></span><span class="product-copy"><strong>14.8 kW <span data-i18n="maxArray">Max Output Array</span></strong><small>32 × 460W · <span data-i18n="bifacial">Bifacial</span></small></span><strong class="price">$15,900</strong></label>
+              </div>
+            </div>
+            <div class="hardware-group">
+              <div class="hardware-title"><div><h3 data-i18n="inverter">Hybrid inverter</h3><p data-i18n="inverterDesc">Inverter limits are checked against the selected array.</p></div><span class="required-tag" data-i18n="required">REQUIRED</span></div>
+              <div class="product-list" id="inverterOptions">
+                <label class="product-option"><input type="radio" name="inverter" value="0" checked><span class="radio-mark"></span><span class="product-copy"><strong>7.6 kW <span data-i18n="singlePhase">Single-Phase Inverter</span></strong><small data-i18n="inverter76Desc">For arrays up to 8 kW</small></span><strong class="price">$2,400</strong></label>
+                <label class="product-option"><input type="radio" name="inverter" value="1"><span class="radio-mark"></span><span class="product-copy"><strong>11.4 kW <span data-i18n="hybridInverter">Hybrid Inverter</span></strong><small data-i18n="inverter114Desc">For arrays up to 10.4 kW</small></span><strong class="price">$3,600</strong></label>
+                <label class="product-option"><input type="radio" name="inverter" value="2"><span class="radio-mark"></span><span class="product-copy"><strong>15.0 kW <span data-i18n="dualMppt">Dual-MPPT Pro Inverter</span></strong><small data-i18n="inverter15Desc">Compatible with all listed arrays</small></span><strong class="price">$4,900</strong></label>
+              </div>
+              <div class="inline-notice" id="compatNotice" role="status" hidden></div>
+            </div>
+            <div class="hardware-group last-group">
+              <div class="hardware-title"><div><h3 data-i18n="battery">Battery storage</h3><p data-i18n="batteryDesc">Choose storage capacity for backup and self-consumption.</p></div><span class="optional-tag" data-i18n="optional">OPTIONAL</span></div>
+              <div class="product-list" id="batteryOptions">
+                <label class="product-option"><input type="radio" name="battery" value="0" checked><span class="radio-mark"></span><span class="product-copy"><strong data-i18n="noBattery">None — Grid-Tied Only</strong><small data-i18n="noBatteryDesc">No on-site energy storage</small></span><strong class="price">$0</strong></label>
+                <label class="product-option"><input type="radio" name="battery" value="1"><span class="radio-mark"></span><span class="product-copy"><strong>13.5 kWh <span data-i18n="batteryModule">LFP Battery Module</span></strong><small data-i18n="batteryOneDesc">Single storage module</small></span><strong class="price">$6,500</strong></label>
+                <label class="product-option"><input type="radio" name="battery" value="2"><span class="radio-mark"></span><span class="product-copy"><strong>27.0 kWh <span data-i18n="dualStack">Dual-Stack LFP Storage</span></strong><small data-i18n="batteryTwoDesc">Two storage modules</small></span><strong class="price">$12,200</strong></label>
+              </div>
+              <div class="inline-notice warning" id="batteryNotice" role="status" hidden></div>
+            </div>
+          </section>
+        </div>
+
+        <aside class="results-column">
+          <section class="panel telemetry-panel">
+            <div class="panel-topline"><div><p class="eyebrow" data-i18n="liveTelemetry">LIVE TELEMETRY</p><h2 data-i18n="systemOutput">System output</h2></div><span class="live-label"><span class="status-dot"></span><span data-i18n="live">LIVE</span></span></div>
+            <div class="offset-header"><span data-i18n="billOffset">Monthly bill offset</span><strong id="offsetValue">—</strong></div>
+            <div class="progress-track" role="progressbar" aria-label="Monthly bill offset" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="offsetProgress"><span id="offsetBar"></span></div>
+            <div class="production-row"><div><strong id="productionValue">—</strong><span data-i18n="monthlyProduction">Estimated monthly production</span></div><div><strong id="consumptionValue">—</strong><span data-i18n="monthlyUse">Estimated monthly use</span></div></div>
+            <p class="assumption-note" data-i18n="productionAssumption">Production estimate uses 30 days/month and an 82% system performance ratio. Actual output varies by site, orientation, weather, and shading.</p>
+          </section>
+
+          <section class="panel financial-panel">
+            <p class="eyebrow" data-i18n="projectEconomics">PROJECT ECONOMICS</p>
+            <h2 data-i18n="financialSummary">Financial summary</h2>
+            <div class="financial-line"><span data-i18n="grossCost">Gross system cost</span><strong id="grossCost">$0</strong></div>
+            <div class="financial-line credit-line"><span data-i18n="taxCredit">Estimated 30% federal tax credit</span><strong id="taxCredit">−$0</strong></div>
+            <div class="net-cost-block"><span data-i18n="netCost">Net out-of-pocket cost</span><strong id="netCost">$0</strong></div>
+            <div class="payback-block"><div><span data-i18n="payback">Estimated payback</span><strong id="paybackValue">—</strong></div><span class="payback-caption" data-i18n="paybackCaption">Based on estimated monthly bill savings</span></div>
+            <p class="disclaimer" data-i18n="taxDisclaimer">Illustrative estimate only. Tax-credit eligibility, applicable law, utility rates, installation, permitting, and financing are not verified. Consult a qualified tax professional and installer.</p>
+          </section>
+
+          <section class="panel spec-panel">
+            <div class="panel-topline"><div><p class="eyebrow" data-i18n="systemSpec">SYSTEM SPECIFICATION</p><h2 data-i18n="selectedEquipment">Selected equipment</h2></div></div>
+            <div class="spec-table-wrap"><table class="spec-table"><tbody id="specRows"></tbody></table></div>
+          </section>
+
+          <section class="panel saved-panel">
+            <div class="panel-topline"><div><p class="eyebrow" data-i18n="localLibrary">LOCAL LIBRARY</p><h2 data-i18n="savedBuilds">Saved builds</h2></div><span class="count-pill" id="savedCount">0 / 3</span></div>
+            <p class="saved-intro" data-i18n="savedIntro">Store up to three configurations on this device and compare their estimates.</p>
+            <div id="savedBuildList" class="saved-list"><p class="empty-state" data-i18n="noSaved">No saved configurations yet.</p></div>
+            <div class="compare-wrap" id="compareWrap" hidden>
+              <h3 data-i18n="comparison">Quick comparison</h3>
+              <div class="compare-table-wrap"><table class="compare-table"><thead><tr><th data-i18n="build">Build</th><th data-i18n="net">Net cost</th><th data-i18n="offset">Offset</th></tr></thead><tbody id="compareRows"></tbody></table></div>
+            </div>
+          </section>
+        </aside>
+      </div>
+      <footer class="footer"><span>GRIDLINE SOLAR · CONFIGURATOR 1.0</span><span data-i18n="footerNote">Planning estimates are not an engineering design or installation quote.</span></footer>
+    </main>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+</body>
+</html>
