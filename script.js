@@ -196,7 +196,7 @@
       return '<article class="saved-item"><div class="saved-item-head"><strong>' + escapeHtml(t("buildName").replace("{n}", index + 1)) + '</strong><div class="saved-actions"><button type="button" class="text-action" data-load="' + index + '">' + escapeHtml(t("load")) + '</button><button type="button" class="text-action delete" data-delete="' + index + '">' + escapeHtml(t("delete")) + '</button></div></div><div class="saved-meta"><span>' + escapeHtml(money(data.net)) + '</span><span>' + escapeHtml(number(data.offset) + "% " + t("offset").toLowerCase()) + '</span></div></article>';
     }).join("");
     $("#compareRows").innerHTML = saved.map((item,index) => '<tr><td>' + escapeHtml(t("buildName").replace("{n}", index + 1)) + '</td><td>' + escapeHtml(money(item.snapshot.net)) + '</td><td>' + escapeHtml(number(item.snapshot.offset) + "%") + '</td></tr>').join("");
-    $("#compareWrap").hidden = saved.length < 2;
+    $("#compareWrap").hidden = saved.length === 0;
   }
 
   function saveBuild() {
@@ -282,18 +282,51 @@
     render();
   }
 
-  $("#monthlyBill").addEventListener("input", render);
-  $$('input[name="sun"],input[name="backup"],input[name="panel"],input[name="inverter"],input[name="battery"]').forEach(input => input.addEventListener("change", onInputChange));
-  $$(".lang-btn").forEach(button => button.addEventListener("click", () => { language = button.dataset.lang; applyLanguage(); }));
-  $("#saveBuild").addEventListener("click", saveBuild);
-  $("#exportCsv").addEventListener("click", exportCsv);
-  $("#savedBuildList").addEventListener("click", event => {
-    const load = event.target.closest("[data-load]");
-    const remove = event.target.closest("[data-delete]");
-    if (load) loadBuild(Number(load.dataset.load));
-    if (remove) deleteBuild(Number(remove.dataset.delete));
-  });
+  function initialize() {
+    // All DOM access is deferred until the document has been parsed, even if
+    // this file is later moved or its script tag loses the defer attribute.
+    const requiredSelectors = [
+      "#monthlyBill", "#billValue", "#offsetValue", "#productionValue",
+      "#consumptionValue", "#offsetBar", "#offsetProgress", "#grossCost",
+      "#taxCredit", "#netCost", "#paybackValue", "#specRows",
+      "#savedCount", "#savedBuildList", "#compareWrap", "#compareRows",
+      "#compatNotice", "#batteryNotice", "#saveBuild", "#exportCsv", "#toast"
+    ];
+    const missing = requiredSelectors.filter(selector => !$(selector));
+    if (missing.length) {
+      console.error("Gridline Solar initialization aborted. Missing elements:", missing);
+      return;
+    }
 
-  enforceCompatibility(false);
-  applyLanguage();
+    $("#monthlyBill").addEventListener("input", render);
+    $('input[name="sun"],input[name="backup"],input[name="panel"],input[name="inverter"],input[name="battery"]').forEach(input => {
+      input.addEventListener("change", onInputChange);
+    });
+    $(".lang-btn").forEach(button => {
+      button.addEventListener("click", () => {
+        language = button.dataset.lang === "ru" ? "ru" : "en";
+        applyLanguage();
+      });
+    });
+    $("#saveBuild").addEventListener("click", saveBuild);
+    $("#exportCsv").addEventListener("click", exportCsv);
+    $("#savedBuildList").addEventListener("click", event => {
+      const load = event.target.closest("[data-load]");
+      const remove = event.target.closest("[data-delete]");
+      if (load) loadBuild(Number(load.dataset.load));
+      if (remove) deleteBuild(Number(remove.dataset.delete));
+    });
+
+    // Normalize the default (or restored browser) selection before first render.
+    // The initial render is intentionally explicit and runs exactly once here.
+    enforceCompatibility(false);
+    applyLanguage();
+    render();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initialize, { once: true });
+  } else {
+    initialize();
+  }
 })();
