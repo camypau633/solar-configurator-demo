@@ -213,11 +213,11 @@
     if (!item || !item.state) return;
     const s = item.state;
     $("#monthlyBill").value = s.bill;
-    $('input[name="sun"][value="' + s.sun + '"]').checked = true;
-    $('input[name="backup"][value="' + s.backup + '"]').checked = true;
-    $('input[name="panel"][value="' + s.panel + '"]').checked = true;
-    $('input[name="inverter"][value="' + s.inverter + '"]').checked = true;
-    $('input[name="battery"][value="' + s.battery + '"]').checked = true;
+    $$('input[name="sun"][value="' + s.sun + '"]').checked = true;
+    $$('input[name="backup"][value="' + s.backup + '"]').checked = true;
+    $$('input[name="panel"][value="' + s.panel + '"]').checked = true;
+    $$('input[name="inverter"][value="' + s.inverter + '"]').checked = true;
+    $$('input[name="battery"][value="' + s.battery + '"]').checked = true;
     enforceCompatibility(false);
     render();
     showToast(t("loaded"));
@@ -299,10 +299,10 @@
     }
 
     $("#monthlyBill").addEventListener("input", render);
-    $('input[name="sun"],input[name="backup"],input[name="panel"],input[name="inverter"],input[name="battery"]').forEach(input => {
+    $$('input[name="sun"],input[name="backup"],input[name="panel"],input[name="inverter"],input[name="battery"]').forEach(input => {
       input.addEventListener("change", onInputChange);
     });
-    $(".lang-btn").forEach(button => {
+    $$(".lang-btn").forEach(button => {
       button.addEventListener("click", () => {
         language = button.dataset.lang === "ru" ? "ru" : "en";
         applyLanguage();
