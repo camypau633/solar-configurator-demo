@@ -111,7 +111,7 @@
     if (selectedPanel.kw > currentInverter.maxArray) {
       let nextIndex = inverters.findIndex(inv => inv.maxArray >= selectedPanel.kw);
       if (nextIndex < 0) nextIndex = 2;
-      $('input[name="inverter"][value="' + nextIndex + '"]').checked = true;
+      $('.input[name="inverter"][value="' + nextIndex + '"]').checked = true;
       const next = inverters[nextIndex];
       notice = t("autoChanged").replace("{name}", inverterName(next)).replace("{kw}", number(selectedPanel.kw,1));
     }
